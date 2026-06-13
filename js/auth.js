@@ -102,11 +102,11 @@ if (authBtn) {
             localStorage.removeItem("token");
             authBtn.innerText = "Login";
 
-            window.location.href = "login.html";
+            window.location.href = "index.html";
 
         } else {
 
-            window.location.href = "login.html";
+            window.location.href = "index.html";
 
         }
 
@@ -115,5 +115,5 @@ if (authBtn) {
 }
 function logout() {
     localStorage.removeItem("token");
-    window.location.href = "login.html";
+    window.location.href = "index.html";
 }
