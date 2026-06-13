@@ -20,49 +20,36 @@ function formatTime(seconds) {
 }
 
 async function getSongs(folder) {
-    currFolder = folder
-    let a = await fetch(`http://127.0.0.1:5501/${folder}/`)
-    let response = await a.text()
-    // console.log(response);
-    
-    let div = document.createElement("div")
-    div.innerHTML = response;
+    currFolder = folder;
 
-    let as = div.getElementsByTagName("a")
+    let response = await fetch(`/${folder}/info.json`);
+    let data = await response.json();
 
-    songs=[]
-    for (let index = 0; index < as.length; index++) {
-        const element = as[index];
-        if(element.href.endsWith(".mp3")){
-            songs.push(element.href.split(`/${folder}/`)[1])
-        }
-    }
-    //Show all the songs in playlist
-    let songUl = document.querySelector(".songList").getElementsByTagName("ul")[0]
-    // console.log(songUl);
-    
-    songUl.innerHTML = ""
+    songs = data.songs;
+
+    let songUl = document.querySelector(".songList ul");
+    songUl.innerHTML = "";
+
     for (const song of songs) {
-        songUl.innerHTML= songUl.innerHTML + 
-        `<li>
-                            <img class="invert" src="svg/music.svg" alt="">
-                            <div>
-                                <div class="bigName">${song.replaceAll("%20"," ")}</div>
-                                <div>Mann</div>
-                            </div>
-                            <span>Play Now</span> 
-                            <img class="invert" src="svg/play.svg" alt="">
-        
-        </li>`
+        songUl.innerHTML += `
+        <li>
+            <img class="invert" src="svg/music.svg" alt="">
+            <div>
+                <div class="bigName">${song.replaceAll("%20"," ")}</div>
+                <div>Mann</div>
+            </div>
+            <span>Play Now</span>
+            <img class="invert" src="svg/play.svg" alt="">
+        </li>`;
     }
-    //Attach an event listener to all songs
-    Array.from(document.querySelector(".songList").getElementsByTagName("li")).forEach((e,index)=>{
-        e.addEventListener("click",element=>{
-            console.log(e.getElementsByClassName("bigName")[0].innerHTML);
-            playSong(e.querySelector(".bigName").innerHTML)
-        })
-    })
-    return songs
+
+    Array.from(songUl.getElementsByTagName("li")).forEach((e) => {
+        e.addEventListener("click", () => {
+            playSong(e.querySelector(".bigName").innerHTML);
+        });
+    });
+
+    return songs;
 }
 
 function playSong(track,pause=false){
@@ -77,59 +64,51 @@ function playSong(track,pause=false){
 } 
 
 async function displayAlbums() {
-    let a = await fetch("http://127.0.0.1:5501/songs/")
-    let response = await a.text()
-    // console.log(response);
-    let div = document.createElement("div")
-    div.innerHTML = response;
-    // console.log(div);
-    let anchors = div.getElementsByTagName("a")
-    let array = Array.from(anchors)
-    
-    
-    for (let index = 0; index < array.length; index++) {
-        const e = array[index];
-        // console.log(e.href);
-        if(e.href.includes("/songs/")){
-            let folder = decodeURI(e.href.split("/").slice(-1)[0]);
-            // console.log(folder);
-            let a = await fetch(`http://127.0.0.1:5501/songs/${folder}/info.json`)
-            let response = await a.json()
-            // console.log(response);
-            let cardContainer = document.querySelector(".cardContainer")
-            cardContainer.innerHTML = cardContainer.innerHTML + `
-            <div data-folder="${folder}" class="card">
-                <div class="play">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path d="M5 20V4L19 12L5 20Z" stroke="#141B34" fill="#000" stroke-width="1.5"
-                            stroke-linejoin="round" />
-                    </svg>
-                </div>
-                <img src="songs/${folder}/cover.jpg" alt="">
-                <h2>${response.title}</h2>
-                <p>${response.description}</p>
+
+    let response = await fetch("/songs/albums.json");
+    let folders = await response.json();
+
+    let cardContainer = document.querySelector(".cardContainer");
+
+    for (let folder of folders) {
+
+        let res = await fetch(`/songs/${folder}/info.json`);
+        let data = await res.json();
+
+        cardContainer.innerHTML += `
+        <div data-folder="${folder}" class="card">
+            <div class="play">
+                <svg width="16" height="16" viewBox="0 0 24 24"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 20V4L19 12L5 20Z"
+                          stroke="#141B34"
+                          fill="#000"
+                          stroke-width="1.5"
+                          stroke-linejoin="round"/>
+                </svg>
             </div>
-            `
-        }
+
+            <img src="/songs/${folder}/cover.jpg" alt="">
+            <h2>${data.title}</h2>
+            <p>${data.description}</p>
+        </div>`;
     }
 
-    //Load the album folder when card is being clicked.
-    Array.from(document.getElementsByClassName("card")).forEach(e=>{
-        // console.log(e);
-        e.addEventListener("click",async item=>{
-            // console.log(item,item.currentTarget.dataset.folder);
-            console.log(`songs/${item.currentTarget.dataset.folder}`);
-            songs = await getSongs(`songs/${item.currentTarget.dataset.folder}`)
-            playSong(songs[0])
-        })
-    })
+    Array.from(document.getElementsByClassName("card")).forEach(card => {
+        card.addEventListener("click", async () => {
+
+            songs = await getSongs(`songs/${card.dataset.folder}`);
+
+            playSong(songs[0]);
+        });
+    });
 }
 
 async function main() {
     songs = await getSongs("songs/ncs")
     // console.log(songs);
-    playSong(songs[1],true)
+    playSong(songs[0],true)
 
     //Display All the albums on page
     displayAlbums()
