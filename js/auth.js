@@ -14,7 +14,7 @@ if (signupForm) {
 
     localStorage.setItem("user", JSON.stringify(user));
     alert("Account created successfully");
-    window.location = "index.html";
+    window.location = "Home.html";
 
   });
 }
@@ -35,7 +35,7 @@ if (loginForm) {
         ) {
             // ADD STEP 1 HERE
             localStorage.setItem("token", "abc123");
-            window.location.href = "index.html";
+            window.location.href = "Home.html";
         } else {
             alert("Invalid Credentials");
         }
