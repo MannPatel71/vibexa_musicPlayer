@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="icon" type="image/svg+xml" href="svg/favicon.svg">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Welcome Back</h1>
+        <p>Sign in to continue</p>
+
+        <form id="loginForm">
+
+            <div class="input-box">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="loginEmail" placeholder="Email" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+
+                <span class="eye">
+                    <i class="fa-solid fa-eye" id="togglePassword"></i>
+                </span>
+            </div>
+
+            <div class="remember">
+                <label>
+                    <input type="checkbox">
+                    Remember Me
+                </label>
+            </div>
+
+            <button>Login</button>
+
+            <div class="socials">
+                <i class="fa-brands fa-google"></i>
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-github"></i>
+            </div>
+
+            <p>
+                Don't have an account?
+                <a href="signup.html">Sign Up</a>
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/auth.js"></script>
+
+</body>
+</html>

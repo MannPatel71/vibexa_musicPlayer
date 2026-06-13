@@ -1,0 +1,42 @@
+<svg width="500" height="140" viewBox="0 0 500 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Glow -->
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Vinyl -->
+  <circle cx="70" cy="70" r="50" fill="#111"/>
+  <circle cx="70" cy="70" r="46" stroke="#66FF66" stroke-width="3" filter="url(#glow)"/>
+  <circle cx="70" cy="70" r="38" stroke="#222" stroke-width="2"/>
+  <circle cx="70" cy="70" r="30" stroke="#222" stroke-width="2"/>
+  <circle cx="70" cy="70" r="22" stroke="#222" stroke-width="2"/>
+
+  <!-- Play button -->
+  <circle cx="70" cy="70" r="16" fill="#32FF7E"/>
+  <path d="M64 62 L64 78 L78 70 Z" fill="white"/>
+
+  <!-- Sound bars -->
+  <rect x="130" y="58" width="8" height="24" rx="4" fill="#32FF7E"/>
+  <rect x="145" y="45" width="8" height="50" rx="4" fill="#32FF7E"/>
+  <rect x="160" y="32" width="8" height="76" rx="4" fill="#B8FF2C"/>
+  <rect x="175" y="45" width="8" height="50" rx="4" fill="#32FF7E"/>
+  <rect x="190" y="58" width="8" height="24" rx="4" fill="#32FF7E"/>
+
+  <!-- Vibexa text -->
+  <text x="225"
+        y="90"
+        font-size="58"
+        font-family="Arial, sans-serif"
+        font-weight="700"
+        fill="white">
+    Vibe<tspan fill="#32FF7E">xa</tspan>
+  </text>
+
+</svg>

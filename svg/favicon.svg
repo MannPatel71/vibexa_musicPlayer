@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <!-- Background -->
+    <circle cx="32" cy="32" r="30" fill="#111111"/>
+
+    <!-- Vinyl ring -->
+    <circle cx="32" cy="32" r="24" fill="none" stroke="#32FF7E" stroke-width="2"/>
+    <circle cx="32" cy="32" r="18" fill="none" stroke="#222222" stroke-width="2"/>
+
+    <!-- Center -->
+    <circle cx="32" cy="32" r="8" fill="#32FF7E"/>
+
+    <!-- Play button -->
+    <path d="M29 27 L29 37 L38 32 Z" fill="white"/>
+</svg>
